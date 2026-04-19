@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Shipping Services | International Logistics & Freight</title>
+<meta name="description" content="Smart Shipping Services - Global leader in international transport, logistics, sea freight, air freight, land freight, and customs clearance.">
+<style>
+/* ===== CSS RESET & VARIABLES ===== */
+:root {
+  --royal-blue: #1B3A7B;
+  --blue-light: #2E5CB8;
+  --blue-dark: #0D2147;
+  --yellow: #F5A623;
+  --yellow-light: #FFD476;
+  --yellow-dark: #D4891A;
+  --gray-dark: #2D2D2D;
+  --gray-medium: #6B7280;
+  --gray-light: #E5E7EB;
+  --gray-lighter: #F3F4F6;
+  --white: #FFFFFF;
+  --black: #111111;
+  --success: #10B981;
+  --danger: #EF4444;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.2);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-en: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-ar: 'Segoe UI', 'Tahoma', sans-serif;
+}
+
+[data-theme="dark"] {
+  --royal-blue: #3B6DD6;
+  --blue-light: #5B8DEF;
+  --blue-dark: #1A3A7B;
+  --yellow: #F5A623;
+  --gray-dark: #E5E7EB;
+  --gray-medium: #9CA3AF;
+  --gray-light: #374151;
+  --gray-lighter: #1F2937;
+  --white: #111827;
+  --black: #F9FAFB;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-en);
+  background: var(--white);
+  color: var(--gray-dark);
+  overflow-x: hidden;
+  transition: var(--transition);
+  line-height: 1.7;
+}
+[data-lang="ar"] body, [data-lang="ar"] { font-family: var(--font-ar); }
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+input, textarea, select { font-family: inherit; outline: none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--gray-lighter); }
+::-webkit-scrollbar-thumb { background: var(--royal-blue); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue-light); }
+
+/* ===== 3D GLOBAL EFFECTS ===== */
+* { transform-style: preserve-3d; }
+body { perspective: 1200px; }
+
+/* 3D Scene container */
+.scene-3d { perspective: 1000px; perspective-origin: 50% 50%; }
+
+/* 3D Service Cards */
+.service-card-wrapper { perspective: 800px; }
+.service-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease !important;
+  will-change: transform;
+}
+.service-card:hover {
+  transform: translateY(-12px) rotateX(6deg) rotateY(-4deg) scale(1.02) !important;
+  box-shadow: 0 30px 60px rgba(27,58,123,0.25), 0 0 0 1px rgba(27,58,123,0.1) !important;
+}
+.service-icon { transform: translateZ(20px); transition: transform 0.4s ease; }
+.service-card:hover .service-icon { transform: translateZ(40px) rotateY(15deg); }
+.service-card h3 { transform: translateZ(10px); }
+.service-card p { transform: translateZ(5px); }
+
+/* 3D Stat Cards */
+.stat-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.3s ease !important;
+  cursor: default;
+}
+.stat-card:hover {
+  transform: scale(1.08) rotateX(8deg) rotateY(5deg) !important;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3), 0 0 0 1px rgba(245,166,35,0.3) !important;
+}
+.stat-icon { transform: translateZ(30px); display: block; }
+.stat-number { transform: translateZ(20px); display: block; }
+
+/* 3D Blog Cards */
+.blog-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease !important;
+}
+.blog-card:hover {
+  transform: translateY(-10px) rotateX(5deg) rotateY(3deg) !important;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18) !important;
+}
+
+/* 3D Case Cards */
+.case-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease !important;
+}
+.case-card:hover {
+  transform: translateY(-12px) rotateX(6deg) rotateY(-3deg) !important;
+  box-shadow: 0 35px 70px rgba(27,58,123,0.2) !important;
+}
+
+/* 3D Timeline */
+.timeline-content {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+}
+.timeline-content:hover {
+  transform: translateY(-8px) rotateX(5deg) translateZ(10px) !important;
+  box-shadow: 0 20px 40px rgba(27,58,123,0.2) !important;
+}
+.timeline-dot {
+  transform: translateZ(15px);
+  box-shadow: 0 0 20px rgba(245,166,35,0.6), 0 0 40px rgba(245,166,35,0.3);
+}
+
+/* 3D Network stat cards */
+.network-stat {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, background 0.3s ease !important;
+}
+.network-stat:hover {
+  transform: translateY(-8px) rotateX(8deg) rotateY(5deg) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4) !important;
+}
+
+/* 3D About Image */
+.about-image {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.about-image:hover {
+  transform: rotateY(5deg) rotateX(3deg) translateZ(15px);
+  box-shadow: -20px 20px 60px rgba(27,58,123,0.25);
+}
+
+/* 3D Navbar Logo */
+.logo-icon {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+  transform-style: preserve-3d;
+}
+.logo:hover .logo-icon {
+  transform: rotateY(20deg) rotateX(10deg) scale(1.1) !important;
+}
+
+/* 3D Buttons */
+.btn {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+  position: relative;
+}
+.btn:hover {
+  transform: translateY(-4px) translateZ(10px) !important;
+}
+.btn:active {
+  transform: translateY(-1px) translateZ(5px) scale(0.98) !important;
+}
+
+/* 3D Section Headers */
+.section-header h2 {
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+.section-header:hover h2 {
+  transform: translateZ(20px) scale(1.02);
+  text-shadow: 4px 4px 20px rgba(27,58,123,0.2);
+}
+
+/* 3D Map Points */
+.map-point .dot {
+  transform-style: preserve-3d;
+  box-shadow: 0 0 15px rgba(245,166,35,0.8), 0 0 30px rgba(245,166,35,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.map-point:hover .dot {
+  transform: scale(1.5) translateZ(20px);
+  box-shadow: 0 0 25px rgba(245,166,35,1), 0 0 50px rgba(245,166,35,0.6);
+}
+
+/* 3D Extra Service Items */
+.extra-service-item {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease !important;
+}
+.extra-service-item:hover {
+  transform: translateY(-6px) rotateX(5deg) rotateY(3deg) !important;
+  box-shadow: 0 20px 40px rgba(27,58,123,0.15) !important;
+}
+.extra-service-item .es-icon {
+  transform: translateZ(15px);
+  transition: transform 0.3s ease;
+}
+.extra-service-item:hover .es-icon { transform: translateZ(30px) rotateY(15deg); }
+
+/* 3D About Feature Items */
+.about-feature {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease !important;
+}
+.about-feature:hover {
+  transform: translateX(8px) translateZ(10px) rotateY(-3deg) !important;
+  box-shadow: -5px 5px 20px rgba(27,58,123,0.12) !important;
+}
+
+/* 3D Partner logos */
+.partner-logo {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+}
+.partner-logo:hover {
+  transform: translateY(-8px) rotateX(8deg) rotateY(5deg) scale(1.08) !important;
+  box-shadow: 0 20px 40px rgba(27,58,123,0.2) !important;
+}
+
+/* 3D Testimonial Cards */
+.testimonial-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+/* 3D Hero 3D Globe Canvas */
+#hero-globe-canvas {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  height: 420px;
+  z-index: 3;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* 3D Floating elements in hero */
+.hero-float-badge {
+  position: absolute;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  padding: 12px 18px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 4;
+  animation: float3d linear infinite;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.hero-float-badge span { display: block; font-size: 1.4rem; margin-bottom: 2px; }
+.hfb1 { right: 8%; top: 18%; animation-duration: 5s; animation-delay: 0s; }
+.hfb2 { right: 30%; top: 12%; animation-duration: 6s; animation-delay: 1.5s; }
+.hfb3 { right: 5%; bottom: 25%; animation-duration: 4.5s; animation-delay: 0.8s; }
+@keyframes float3d {
+  0%   { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  25%  { transform: translateY(-12px) rotateX(5deg) rotateY(8deg); }
+  50%  { transform: translateY(-20px) rotateX(0deg) rotateY(15deg); }
+  75%  { transform: translateY(-10px) rotateX(-5deg) rotateY(8deg); }
+  100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+}
+
+/* 3D Scroll Reveal enhanced */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px) rotateX(10deg) !important;
+  transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg) !important;
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-70px) rotateY(15deg) !important;
+  transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0) rotateY(0deg) !important;
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(70px) rotateY(-15deg) !important;
+  transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0) rotateY(0deg) !important;
+}
+
+/* ===== SCROLL PROGRESS BAR ===== */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; height: 4px; z-index: 100000;
+  background: linear-gradient(90deg, var(--yellow), var(--royal-blue));
+  width: 0%; transition: width 0.1s linear;
+}
+
+/* ===== PRELOADER ===== */
+#preloader {
+  position: fixed; inset: 0; z-index: 999999;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 1s ease, visibility 1s ease;
+  overflow: hidden;
+}
+#preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#preloader-globe-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at center, #0a1f5c 0%, #061236 60%, #020a1e 100%);
+}
+#preloader-globe-bg svg { position: absolute; width: 100%; height: 100%; opacity: 0.15; }
+.preloader-orbit {
+  position: absolute; border-radius: 50%; border: 1px solid rgba(245,166,35,0.2);
+  animation: orbitSpin linear infinite;
+  top:50%; left:50%;
+}
+.preloader-orbit:nth-child(2) { width: 300px; height: 300px; margin:-150px 0 0 -150px; animation-duration: 8s; }
+.preloader-orbit:nth-child(3) { width: 500px; height: 500px; margin:-250px 0 0 -250px; animation-duration: 14s; animation-direction: reverse; }
+.preloader-orbit:nth-child(4) { width: 700px; height: 700px; margin:-350px 0 0 -350px; animation-duration: 20s; }
+.preloader-orbit::after {
+  content:''; position:absolute; width:10px; height:10px; border-radius:50%;
+  background: #F5A623; top: -5px; left: calc(50% - 5px);
+  box-shadow: 0 0 12px #F5A623, 0 0 25px rgba(245,166,35,0.5);
+}
+@keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.preloader-particles { position:absolute; inset:0; overflow:hidden; z-index:1; }
+.p-dot {
+  position:absolute; border-radius:50%; background:rgba(245,166,35,0.6);
+  animation: floatDot linear infinite;
+}
+@keyframes floatDot { 0%{transform:translateY(100vh);opacity:0;} 10%{opacity:1;} 90%{opacity:0.8;} 100%{transform:translateY(-50px);opacity:0;} }
+#preloader-content { position: relative; z-index: 10; text-align: center; }
+.preloader-logo {
+  font-size: 5rem; font-weight: 900; margin-bottom: 8px;
+  animation: preloaderPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(245,166,35,0.5));
+}
+.preloader-logo .s1 { color: #F5A623; }
+.preloader-logo .s2 { color: #ffffff; }
+.preloader-brand { color: rgba(255,255,255,0.9); font-size: 1rem; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 5px; }
+.preloader-slogan { color: rgba(255,255,255,0.45); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 35px; }
+.preloader-counter { font-size: 4.5rem; font-weight: 900; color: #F5A623; line-height: 1; text-shadow: 0 0 40px rgba(245,166,35,0.6); margin-bottom: 5px; }
+.preloader-counter-pct { font-size: 1.5rem; color: rgba(255,255,255,0.4); font-weight: 300; }
+.preloader-bar-wrap { width: 300px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin: 15px auto 15px; }
+.preloader-bar { height: 100%; width: 0%; border-radius: 10px; background: linear-gradient(90deg, #1B3A7B, #F5A623); box-shadow: 0 0 10px rgba(245,166,35,0.5); }
+.preloader-text { color: rgba(255,255,255,0.45); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; animation: textBlink 1.5s ease-in-out infinite; }
+@keyframes textBlink { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes preloaderPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: linear-gradient(90deg, var(--blue-dark), var(--royal-blue));
+  color: var(--white); padding: 8px 0; font-size: 0.85rem;
+  position: relative; z-index: 1001;
+}
+.top-bar .container {
+  max-width: 1400px; margin: 0 auto; padding: 0 20px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.top-bar-left { display: flex; gap: 25px; align-items: center; flex-wrap: wrap; }
+.top-bar-left a, .top-bar-left span { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.9); }
+.top-bar-left a:hover { color: var(--yellow); }
+.top-bar-right { display: flex; gap: 15px; align-items: center; }
+.top-bar-right .social-link {
+  width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.15); color: var(--white); font-size: 0.8rem; transition: var(--transition);
+}
+.top-bar-right .social-link:hover { background: var(--yellow); color: var(--blue-dark); transform: translateY(-2px); }
+.theme-toggle, .lang-toggle {
+  background: rgba(255,255,255,0.15); border: none; color: var(--white);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; transition: var(--transition);
+}
+.theme-toggle:hover, .lang-toggle:hover { background: var(--yellow); color: var(--blue-dark); }
+
+/* ===== NAVIGATION ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 10000; background: var(--white);
+  box-shadow: var(--shadow-sm); transition: var(--transition);
+}
+.navbar.scrolled { box-shadow: var(--shadow-md); }
+.navbar .container {
+  max-width: 1400px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; height: 75px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.logo-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e8f0fe 0%, #c5d8f0 40%, #a8c4e0 70%, #8ab0d0 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 900; color: var(--white); position: relative; overflow: hidden;
+  border: 2px solid rgba(27,58,123,0.15);
+  box-shadow: inset 0 0 0 100px rgba(0,0,0,0.0);
+}
+.logo-icon::before {
+  content: '🌍';
+  position: absolute; font-size: 2.8rem; opacity: 0.35; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.logo-icon .ls1 { color: #F5A623; position: relative; z-index: 1; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+.logo-icon .ls2 { color: #1B3A7B; position: relative; z-index: 1; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+.logo-text { color: var(--royal-blue); }
+.logo-text span { color: var(--yellow); }
+
+.nav-links { display: flex; gap: 5px; align-items: center; }
+.nav-links a {
+  padding: 8px 16px; border-radius: var(--radius-sm); font-weight: 500;
+  color: var(--gray-dark); font-size: 0.95rem; position: relative; transition: var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--royal-blue); background: rgba(27,58,123,0.06); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; background: var(--yellow); transition: var(--transition);
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
+
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn {
+  padding: 10px 24px; border-radius: var(--radius-xl); font-weight: 600;
+  font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition); cursor: pointer; border: 2px solid transparent;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--royal-blue), var(--blue-light));
+  color: var(--white); border-color: transparent;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(27,58,123,0.35); }
+.btn-outline {
+  background: transparent; color: var(--royal-blue); border-color: var(--royal-blue);
+}
+.btn-outline:hover { background: var(--royal-blue); color: var(--white); }
+.btn-yellow {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  color: var(--blue-dark); border-color: transparent;
+}
+.btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,166,35,0.4); }
+.btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.3); }
+.btn-ghost:hover { background: var(--white); color: var(--royal-blue); }
+
+/* Mobile Menu */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; z-index: 10001; }
+.hamburger span { width: 28px; height: 3px; background: var(--gray-dark); border-radius: 3px; transition: var(--transition); }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
+  background: var(--white); z-index: 10000; padding: 80px 30px 30px;
+  box-shadow: var(--shadow-xl); transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+.mobile-menu.active { right: 0; }
+.mobile-menu a {
+  display: block; padding: 14px 0; border-bottom: 1px solid var(--gray-light);
+  font-size: 1.1rem; font-weight: 500; color: var(--gray-dark);
+}
+.mobile-menu a:hover { color: var(--royal-blue); padding-left: 10px; }
+.mobile-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 9999; opacity: 0; transition: opacity 0.3s;
+}
+.mobile-overlay.active { opacity: 1; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-slider { position: absolute; inset: 0; z-index: 0; }
+.hero-slide {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,33,71,0.85) 0%, rgba(27,58,123,0.7) 50%, rgba(13,33,71,0.6) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 0 40px;
+  width: 100%; color: var(--white);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,166,35,0.2); border: 1px solid rgba(245,166,35,0.3);
+  padding: 8px 20px; border-radius: var(--radius-xl); font-size: 0.85rem;
+  margin-bottom: 20px; backdrop-filter: blur(10px);
+  animation: fadeInDown 1s ease 0.3s both;
+}
+.hero-badge .dot { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1;
+  margin-bottom: 20px; animation: fadeInUp 1s ease 0.5s both;
+}
+.hero h1 span { color: var(--yellow); display: inline-block; }
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem); max-width: 650px; opacity: 0.9;
+  margin-bottom: 35px; line-height: 1.8; animation: fadeInUp 1s ease 0.7s both;
+}
+.hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; animation: fadeInUp 1s ease 0.9s both; }
+.hero-stats-row {
+  display: flex; gap: 40px; margin-top: 60px; padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.15); animation: fadeInUp 1s ease 1.1s both;
+}
+.hero-stat h3 { font-size: 2rem; font-weight: 800; color: var(--yellow); }
+.hero-stat p { font-size: 0.85rem; opacity: 0.7; margin-top: 2px; }
+
+.hero-slider-controls {
+  position: absolute; bottom: 40px; right: 40px; z-index: 5;
+  display: flex; gap: 10px;
+}
+.slider-dot {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5);
+  background: transparent; cursor: pointer; transition: var(--transition);
+}
+.slider-dot.active { background: var(--yellow); border-color: var(--yellow); transform: scale(1.2); }
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+/* ===== SECTION STYLES ===== */
+.section { padding: 100px 0; position: relative; }
+.section-dark { background: var(--gray-lighter); }
+.section-blue { background: linear-gradient(135deg, var(--blue-dark), var(--royal-blue)); color: var(--white); }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header .overline {
+  font-size: 0.85rem; font-weight: 700; color: var(--yellow); text-transform: uppercase;
+  letter-spacing: 3px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.section-header .overline::before, .section-header .overline::after {
+  content: ''; width: 30px; height: 2px; background: var(--yellow);
+}
+.section-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--blue-dark);
+  margin-bottom: 15px; line-height: 1.2;
+}
+.section-blue .section-header h2 { color: var(--white); }
+.section-header p { font-size: 1.1rem; color: var(--gray-medium); max-width: 700px; margin: 0 auto; }
+
+/* Scroll Reveal */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+/* ===== ABOUT SECTION ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-image { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+.about-image img { width: 100%; height: 450px; object-fit: cover; border-radius: var(--radius-lg); }
+.about-image-badge {
+  position: absolute; bottom: 20px; left: 20px; background: var(--yellow);
+  color: var(--blue-dark); padding: 15px 25px; border-radius: var(--radius-md);
+  font-weight: 800; font-size: 1.1rem;
+}
+.about-image-badge span { font-size: 2.5rem; display: block; line-height: 1; }
+.about-content h3 { font-size: 2rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 20px; }
+.about-content p { color: var(--gray-medium); margin-bottom: 15px; line-height: 1.8; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+.about-feature {
+  display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+  background: var(--gray-lighter); border-radius: var(--radius-sm);
+  font-weight: 500; font-size: 0.95rem; transition: var(--transition);
+}
+.about-feature:hover { background: rgba(27,58,123,0.08); transform: translateX(5px); }
+.about-feature .icon { color: var(--yellow); font-size: 1.2rem; }
+
+/* ===== SERVICES ===== */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.service-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 40px 30px;
+  box-shadow: var(--shadow-sm); transition: var(--transition); position: relative;
+  overflow: hidden; border: 1px solid var(--gray-light);
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--royal-blue), var(--yellow)); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.4s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.service-icon {
+  width: 70px; height: 70px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(27,58,123,0.08), rgba(27,58,123,0.03));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin-bottom: 20px; transition: var(--transition);
+}
+.service-card:hover .service-icon {
+  background: linear-gradient(135deg, var(--royal-blue), var(--blue-light));
+  color: var(--white); transform: rotateY(180deg);
+}
+.service-card h3 { font-size: 1.3rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 12px; }
+.service-card p { color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px; }
+.service-link {
+  color: var(--royal-blue); font-weight: 600; display: inline-flex;
+  align-items: center; gap: 6px; font-size: 0.95rem;
+}
+.service-link:hover { color: var(--yellow); gap: 12px; }
+
+/* ===== SERVICE COMPARISON TABLE ===== */
+.comparison-table-wrapper { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.comparison-table {
+  width: 100%; border-collapse: collapse; background: var(--white);
+  min-width: 700px;
+}
+.comparison-table thead th {
+  background: linear-gradient(135deg, var(--blue-dark), var(--royal-blue));
+  color: var(--white); padding: 18px 20px; font-weight: 700;
+  text-align: center; font-size: 0.95rem;
+}
+.comparison-table tbody td {
+  padding: 16px 20px; text-align: center; border-bottom: 1px solid var(--gray-light);
+  font-size: 0.95rem; transition: var(--transition);
+}
+.comparison-table tbody tr:hover td { background: rgba(27,58,123,0.03); }
+.comparison-table tbody td:first-child { font-weight: 600; text-align: left; color: var(--blue-dark); }
+.check { color: var(--success); font-size: 1.3rem; font-weight: 700; }
+.cross { color: var(--gray-light); font-size: 1.3rem; }
+
+/* ===== EXTRA SERVICES ===== */
+.extra-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.extra-service-item {
+  display: flex; align-items: center; gap: 15px; padding: 20px 25px;
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--gray-light); transition: var(--transition);
+}
+.extra-service-item:hover {
+  border-color: var(--royal-blue); transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.extra-service-item .es-icon {
+  width: 50px; height: 50px; min-width: 50px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(27,58,123,0.1), rgba(245,166,35,0.1));
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.extra-service-item h4 { font-size: 0.95rem; font-weight: 600; color: var(--blue-dark); }
+
+/* ===== GLOBAL NETWORK - MAP ===== */
+.map-container { position: relative; max-width: 1000px; margin: 0 auto; }
+.world-map-svg { width: 100%; height: auto; }
+.map-points { position: relative; width: 100%; height: 500px; background: linear-gradient(135deg, var(--blue-dark) 0%, #0a1628 100%); border-radius: var(--radius-lg); overflow: hidden; }
+.map-grid {
+  position: absolute; inset: 0; opacity: 0.05;
+  background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-point {
+  position: absolute; cursor: pointer; z-index: 5;
+}
+.map-point .dot {
+  width: 14px; height: 14px; background: var(--yellow); border-radius: 50%;
+  position: relative; animation: mapPulse 2s ease-in-out infinite;
+}
+.map-point .dot::after {
+  content: ''; position: absolute; inset: -6px; border: 2px solid var(--yellow);
+  border-radius: 50%; opacity: 0; animation: mapRipple 2s ease-in-out infinite;
+}
+.map-point .label {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  background: var(--white); color: var(--blue-dark); padding: 6px 14px;
+  border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600;
+  white-space: nowrap; box-shadow: var(--shadow-md); opacity: 0;
+  transition: var(--transition); pointer-events: none;
+}
+.map-point:hover .label { opacity: 1; bottom: calc(100% + 15px); }
+.map-lines {
+  position: absolute; inset: 0; z-index: 2;
+}
+@keyframes mapPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes mapRipple { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.5); opacity: 0; } }
+
+.network-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 50px; }
+.network-stat {
+  text-align: center; padding: 30px; background: rgba(255,255,255,0.05);
+  border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1);
+  transition: var(--transition);
+}
+.network-stat:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+.network-stat .number { font-size: 3rem; font-weight: 900; color: var(--yellow); line-height: 1; }
+.network-stat .label { font-size: 0.95rem; opacity: 0.8; margin-top: 8px; }
+
+/* ===== TIMELINE ===== */
+.timeline { position: relative; max-width: 900px; margin: 0 auto; padding: 20px 0; }
+.timeline::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(to bottom, var(--yellow), var(--royal-blue));
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: flex; align-items: center; margin-bottom: 50px; position: relative;
+}
+.timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+.timeline-content {
+  width: 45%; padding: 25px 30px; background: var(--white);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+  transition: var(--transition); border: 1px solid var(--gray-light);
+}
+.timeline-content:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.timeline-content h4 { font-size: 1.1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+.timeline-content p { font-size: 0.9rem; color: var(--gray-medium); line-height: 1.6; }
+.timeline-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 20px; background: var(--yellow); border-radius: 50%;
+  border: 4px solid var(--white); box-shadow: var(--shadow-sm); z-index: 2;
+}
+.timeline-year {
+  position: absolute; left: 50%; transform: translateX(-50%) translateY(-35px);
+  font-size: 0.85rem; font-weight: 800; color: var(--royal-blue);
+  background: var(--gray-lighter); padding: 2px 12px; border-radius: 10px;
+}
+
+/* ===== STATISTICS ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.stat-card {
+  text-align: center; padding: 40px 20px;
+  background: rgba(255,255,255,0.08); border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.1); transition: var(--transition);
+}
+.stat-card:hover { background: rgba(255,255,255,0.15); transform: scale(1.05); }
+.stat-icon { font-size: 2.5rem; margin-bottom: 15px; }
+.stat-number { font-size: 3rem; font-weight: 900; color: var(--yellow); }
+.stat-label { font-size: 1rem; opacity: 0.8; margin-top: 5px; }
+
+/* ===== PARTNERS ===== */
+.partners-track {
+  display: flex; gap: 50px; animation: scrollPartners 30s linear infinite;
+  width: max-content;
+}
+.partners-slider { overflow: hidden; padding: 20px 0; }
+.partner-logo {
+  width: 150px; height: 80px; background: var(--white); border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; padding: 15px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-light);
+  font-weight: 700; color: var(--gray-medium); font-size: 0.85rem;
+  transition: var(--transition); min-width: 150px;
+}
+.partner-logo:hover { box-shadow: var(--shadow-md); transform: scale(1.05); border-color: var(--royal-blue); color: var(--royal-blue); }
+@keyframes scrollPartners { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ===== CASE STUDIES ===== */
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.case-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-light);
+}
+.case-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.case-image {
+  height: 220px; background-size: cover; background-position: center;
+  position: relative; overflow: hidden;
+}
+.case-image::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,33,71,0.7), transparent);
+}
+.case-badge {
+  position: absolute; top: 15px; left: 15px; z-index: 2;
+  background: var(--yellow); color: var(--blue-dark); padding: 4px 14px;
+  border-radius: var(--radius-xl); font-size: 0.8rem; font-weight: 700;
+}
+.case-body { padding: 25px 30px; }
+.case-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+.case-body p { color: var(--gray-medium); font-size: 0.95rem; line-height: 1.7; margin-bottom: 15px; }
+.case-result {
+  display: flex; gap: 20px; padding-top: 15px; border-top: 1px solid var(--gray-light);
+}
+.case-result-item { text-align: center; }
+.case-result-item .val { font-size: 1.3rem; font-weight: 800; color: var(--royal-blue); }
+.case-result-item .lbl { font-size: 0.75rem; color: var(--gray-medium); }
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+}
+.gallery-item {
+  position: relative; border-radius: var(--radius-md); overflow: hidden;
+  cursor: pointer; aspect-ratio: 1; transition: var(--transition);
+}
+.gallery-item:nth-child(1) { grid-row: span 2; aspect-ratio: auto; }
+.gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: auto; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-item::after {
+  content: '🔍'; position: absolute; inset: 0;
+  background: rgba(13,33,71,0.6); display: flex; align-items: center;
+  justify-content: center; font-size: 2rem; opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover::after { opacity: 1; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-slider { position: relative; max-width: 900px; margin: 0 auto; overflow: hidden; }
+.testimonial-track { display: flex; transition: transform 0.6s ease; }
+.testimonial-card {
+  min-width: 100%; padding: 50px; text-align: center;
+}
+.testimonial-quote {
+  font-size: 1.3rem; line-height: 1.8; color: var(--gray-dark);
+  font-style: italic; margin-bottom: 30px; position: relative; padding: 0 20px;
+}
+.testimonial-quote::before {
+  content: '"'; position: absolute; top: -20px; left: 0;
+  font-size: 5rem; color: var(--yellow); opacity: 0.3; font-family: Georgia; line-height: 1;
+}
+.testimonial-author { display: flex; align-items: center; justify-content: center; gap: 15px; }
+.testimonial-avatar {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--gray-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; color: var(--royal-blue);
+}
+.testimonial-info h4 { font-weight: 700; color: var(--blue-dark); font-size: 1.05rem; }
+.testimonial-info p { color: var(--gray-medium); font-size: 0.9rem; }
+.testimonial-controls { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+.testimonial-dot {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--gray-light);
+  cursor: pointer; transition: var(--transition);
+}
+.testimonial-dot.active { background: var(--royal-blue); transform: scale(1.3); }
+
+/* ===== BLOG ===== */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.blog-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-light);
+}
+.blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.blog-image {
+  height: 220px; background-size: cover; background-position: center;
+  position: relative; overflow: hidden;
+}
+.blog-image::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+}
+.blog-category {
+  position: absolute; top: 15px; left: 15px; z-index: 2;
+  background: var(--yellow); color: var(--blue-dark); padding: 4px 12px;
+  border-radius: var(--radius-xl); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+}
+.blog-body { padding: 25px; }
+.blog-meta { display: flex; gap: 15px; font-size: 0.8rem; color: var(--gray-medium); margin-bottom: 12px; }
+.blog-body h3 { font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; line-height: 1.5; }
+.blog-body p { color: var(--gray-medium); font-size: 0.9rem; line-height: 1.7; }
+
+/* ===== FAQ ===== */
+.faq-list { max-width: 850px; margin: 0 auto; }
+.faq-item {
+  background: var(--white); border-radius: var(--radius-md); margin-bottom: 12px;
+  border: 1px solid var(--gray-light); overflow: hidden; transition: var(--transition);
+}
+.faq-item:hover { border-color: var(--royal-blue); }
+.faq-item.active { border-color: var(--royal-blue); box-shadow: var(--shadow-md); }
+.faq-question {
+  padding: 20px 25px; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-weight: 600; font-size: 1.05rem; color: var(--blue-dark);
+  transition: var(--transition);
+}
+.faq-question:hover { color: var(--royal-blue); }
+.faq-toggle {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gray-lighter); display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: var(--transition); min-width: 30px;
+}
+.faq-item.active .faq-toggle { background: var(--royal-blue); color: var(--white); transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 25px; color: var(--gray-medium); line-height: 1.8;
+}
+.faq-item.active .faq-answer { max-height: 300px; padding: 0 25px 20px; }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.contact-info-cards { display: grid; gap: 20px; }
+.contact-info-card {
+  display: flex; gap: 15px; padding: 25px; background: var(--gray-lighter);
+  border-radius: var(--radius-md); transition: var(--transition);
+}
+.contact-info-card:hover { background: var(--white); box-shadow: var(--shadow-md); transform: translateX(5px); }
+.contact-info-card .icon-box {
+  width: 55px; height: 55px; min-width: 55px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--royal-blue), var(--blue-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--white);
+}
+.contact-info-card h4 { font-weight: 700; color: var(--blue-dark); margin-bottom: 5px; }
+.contact-info-card p { color: var(--gray-medium); font-size: 0.95rem; }
+
+.contact-form { background: var(--white); padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.contact-form h3 { font-size: 1.5rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 25px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--gray-dark); margin-bottom: 6px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 14px 18px; border: 2px solid var(--gray-light);
+  border-radius: var(--radius-sm); font-size: 1rem; transition: var(--transition);
+  background: var(--white); color: var(--gray-dark);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--royal-blue); box-shadow: 0 0 0 4px rgba(27,58,123,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+/* ===== MAP ===== */
+.map-frame { border-radius: var(--radius-lg); overflow: hidden; margin-top: 50px; box-shadow: var(--shadow-md); }
+.map-frame iframe { width: 100%; height: 400px; border: none; }
+
+/* ===== CALLBACK FORM ===== */
+.callback-section { background: linear-gradient(135deg, var(--yellow), var(--yellow-dark)); padding: 60px 0; }
+.callback-content { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.callback-text h3 { font-size: 2rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 10px; }
+.callback-text p { color: rgba(13,33,71,0.7); font-size: 1.1rem; }
+.callback-form { display: flex; gap: 10px; }
+.callback-form input {
+  padding: 14px 20px; border: 2px solid rgba(13,33,71,0.2); border-radius: var(--radius-xl);
+  font-size: 1rem; width: 300px; background: var(--white);
+}
+.callback-form input:focus { border-color: var(--royal-blue); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(135deg, #0a1628, var(--blue-dark));
+  color: rgba(255,255,255,0.8); padding: 80px 0 0;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+.footer-brand p { margin: 15px 0 20px; line-height: 1.8; font-size: 0.95rem; opacity: 0.8; }
+.footer-social { display: flex; gap: 12px; }
+.footer-social a {
+  width: 42px !important; height: 42px !important; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; background: rgba(255,255,255,0.08); color: var(--white);
+  font-size: 0 !important; transition: var(--transition); position: relative;
+}
+.footer-social a:hover { background: var(--yellow); transform: translateY(-3px) scale(1.1); }
+.footer-col h4 {
+  font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 20px;
+  position: relative; padding-bottom: 10px;
+}
+.footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 30px; height: 3px; background: var(--yellow); border-radius: 2px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { opacity: 0.7; transition: var(--transition); font-size: 0.95rem; }
+.footer-col ul li a:hover { opacity: 1; color: var(--yellow); padding-left: 5px; }
+.footer-contact-item { display: flex; gap: 10px; margin-bottom: 15px; align-items: flex-start; }
+.footer-contact-item .fc-icon { color: var(--yellow); font-size: 1.1rem; min-width: 20px; margin-top: 2px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1); padding: 20px 0;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-size: 0.85rem; opacity: 0.6;
+}
+
+/* ===== FLOATING BUTTONS ===== */
+.whatsapp-float {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9000;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366; color: var(--white); display: flex;
+  align-items: center; justify-content: center; font-size: 1.8rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: var(--transition);
+  animation: whatsappBounce 2s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+@keyframes whatsappBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.back-to-top {
+  position: fixed; bottom: 30px; left: 30px; z-index: 9000;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--royal-blue); color: var(--white); display: flex;
+  align-items: center; justify-content: center; font-size: 1.2rem;
+  box-shadow: var(--shadow-md); opacity: 0; visibility: hidden;
+  transition: var(--transition);
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--yellow); color: var(--blue-dark); transform: translateY(-3px); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 50000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--radius-lg); padding: 40px;
+  max-width: 480px; width: 100%; box-shadow: var(--shadow-xl);
+  animation: scaleIn 0.3s ease;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.modal-header h3 { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); }
+.modal-close {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--gray-lighter);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer; transition: var(--transition);
+}
+.modal-close:hover { background: var(--danger); color: var(--white); }
+.modal .form-group { margin-bottom: 18px; }
+.modal .form-divider {
+  text-align: center; margin: 20px 0; color: var(--gray-medium); font-size: 0.9rem;
+  position: relative;
+}
+.modal .form-divider::before, .modal .form-divider::after {
+  content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--gray-light);
+}
+.modal .form-divider::before { left: 0; }
+.modal .form-divider::after { right: 0; }
+.modal-tabs { display: flex; margin-bottom: 25px; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid var(--gray-light); }
+.modal-tab {
+  flex: 1; padding: 12px; text-align: center; font-weight: 600;
+  cursor: pointer; transition: var(--transition); font-size: 0.95rem;
+  background: var(--white); color: var(--gray-medium);
+}
+.modal-tab.active { background: var(--royal-blue); color: var(--white); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.form-message { padding: 10px 15px; border-radius: var(--radius-sm); margin-bottom: 15px; font-size: 0.9rem; display: none; }
+.form-message.success { display: block; background: #D1FAE5; color: #065F46; }
+.form-message.error { display: block; background: #FEE2E2; color: #991B1B; }
+.password-toggle { position: relative; }
+.password-toggle .toggle-pw {
+  position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; color: var(--gray-medium); font-size: 1.1rem;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 60000; background: rgba(0,0,0,0.95);
+  display: none; align-items: center; justify-content: center; padding: 40px;
+}
+.lightbox-overlay.active { display: flex; }
+.lightbox-overlay img { max-width: 90%; max-height: 85vh; border-radius: var(--radius-md); }
+.lightbox-close {
+  position: absolute; top: 20px; right: 30px; color: var(--white);
+  font-size: 2rem; cursor: pointer; transition: var(--transition);
+}
+.lightbox-close:hover { color: var(--yellow); }
+
+/* ===== BEFORE/AFTER COMPARISON ===== */
+.ba-container { max-width: 800px; margin: 0 auto; position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+.ba-wrapper { position: relative; height: 400px; cursor: ew-resize; user-select: none; }
+.ba-before, .ba-after {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+}
+.ba-before { z-index: 2; clip-path: inset(0 50% 0 0); }
+.ba-after { z-index: 1; }
+.ba-slider {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
+  background: var(--yellow); z-index: 3; cursor: ew-resize;
+}
+.ba-slider::after {
+  content: '⟷'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 50px; height: 50px; background: var(--yellow); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--blue-dark); font-weight: 700;
+  box-shadow: var(--shadow-lg);
+}
+.ba-labels { display: flex; justify-content: space-between; margin-top: 15px; }
+.ba-labels span { font-weight: 700; color: var(--royal-blue); }
+
+/* ===== PAGE NAVIGATION ===== */
+.page-nav { display: flex; gap: 5px; justify-content: center; margin: 20px 0; }
+.page-nav-btn {
+  padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 600;
+  font-size: 0.9rem; cursor: pointer; transition: var(--transition);
+  border: 2px solid var(--gray-light); background: var(--white); color: var(--gray-dark);
+}
+.page-nav-btn.active, .page-nav-btn:hover {
+  background: var(--royal-blue); color: var(--white); border-color: var(--royal-blue);
+}
+
+/* ===== PAGE SECTIONS (5 Pages) ===== */
+.page-section { display: none; }
+.page-section.active { display: block; animation: fadeIn 0.5s ease; }
+
+/* ===== PAGE HERO BACKGROUNDS ===== */
+/* About page hero */
+#page-about > section.section-blue:first-child {
+  background: linear-gradient(135deg, rgba(13,33,71,0.92), rgba(27,58,123,0.85)),
+    url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80') center/cover no-repeat;
+  min-height: 320px; display: flex; align-items: center;
+}
+/* Services page hero */
+#page-services > section.section-blue:first-child {
+  background: linear-gradient(135deg, rgba(13,33,71,0.90), rgba(27,58,123,0.80)),
+    url('https://images.unsplash.com/photo-1494412574643-ff11b0a5eb19?w=1920&q=80') center/cover no-repeat;
+  min-height: 320px; display: flex; align-items: center;
+}
+/* Network page hero */
+#page-network > section.section-blue:first-child {
+  background: linear-gradient(135deg, rgba(13,33,71,0.88), rgba(27,58,123,0.78)),
+    url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1920&q=80') center/cover no-repeat;
+  min-height: 320px; display: flex; align-items: center;
+}
+/* Contact page hero */
+#page-contact > section.section-blue:first-child {
+  background: linear-gradient(135deg, rgba(13,33,71,0.90), rgba(27,58,123,0.82)),
+    url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80') center/cover no-repeat;
+  min-height: 320px; display: flex; align-items: center;
+}
+/* Shared hero style */
+#page-about > section.section-blue:first-child .section-header,
+#page-services > section.section-blue:first-child .section-header,
+#page-network > section.section-blue:first-child .section-header,
+#page-contact > section.section-blue:first-child .section-header {
+  padding: 60px 0;
+  position: relative; z-index: 2;
+}
+
+/* ===== SOCIAL ICONS FIX ===== */
+.social-link {
+  width: 34px !important; height: 34px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 0 !important; /* hide text */
+  background: rgba(255,255,255,0.15) !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+/* Facebook icon via SVG background */
+.social-link[title="Facebook"]::before {
+  content: '';
+  width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z'/%3E%3C/svg%3E") center/contain no-repeat;
+  display: block;
+}
+/* Instagram icon */
+.social-link[title="Instagram"]::before {
+  content: '';
+  width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' ry='5'/%3E%3Cpath d='M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='white' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat;
+  display: block;
+}
+/* WhatsApp icon */
+.social-link[title="WhatsApp"]::before {
+  content: '';
+  width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z'/%3E%3Cpath d='M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L0 24l6.335-1.652A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.49-5.18-1.348L2.5 21.8l1.172-4.22A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z'/%3E%3C/svg%3E") center/contain no-repeat;
+  display: block;
+}
+.social-link:hover { background: var(--yellow) !important; transform: translateY(-3px) scale(1.1) !important; }
+/* Footer social links */
+footer .social-link, .footer-social .social-link {
+  background: rgba(255,255,255,0.1) !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image img { height: 350px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .network-stats { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:nth-child(1) { grid-row: auto; }
+  .gallery-item:nth-child(4) { grid-column: auto; }
+  #hero-globe-canvas { width: 300px !important; height: 300px !important; }
+  .hero-float-badge { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* Navbar */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: block; }
+  /* Top bar */
+  .top-bar { display: none; }
+  /* Hero */
+  .hero { min-height: 100svh; }
+  .hero-content { padding: 100px 20px 40px; }
+  .hero h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+  .hero p { font-size: 0.95rem; }
+  .hero-buttons { flex-direction: column; gap: 10px; }
+  .hero-buttons .btn { width: 100%; justify-content: center; }
+  .hero-stats-row { flex-wrap: wrap; gap: 20px; padding-top: 20px; margin-top: 30px; }
+  .hero-stat h3 { font-size: 1.5rem; }
+  #hero-globe-canvas { display: none !important; }
+  .hero-float-badge { display: none !important; }
+  /* Page hero backgrounds */
+  #page-about > section.section-blue:first-child,
+  #page-services > section.section-blue:first-child,
+  #page-network > section.section-blue:first-child,
+  #page-contact > section.section-blue:first-child { min-height: 200px; }
+  /* Sections */
+  .section { padding: 50px 0; }
+  .section-header h2 { font-size: 1.7rem; }
+  .section-header p { font-size: 0.95rem; }
+  /* Grids */
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .network-stats { grid-template-columns: 1fr 1fr; }
+  /* Service cards */
+  .service-card { padding: 25px 20px; }
+  .service-card:hover { transform: none !important; }
+  .blog-card:hover, .case-card:hover, .stat-card:hover,
+  .network-stat:hover, .timeline-content:hover,
+  .extra-service-item:hover, .partner-logo:hover { transform: none !important; }
+  /* Callback */
+  .callback-content { flex-direction: column; text-align: center; }
+  .callback-form { flex-direction: column; }
+  .callback-form input { width: 100%; }
+  /* Timeline */
+  .timeline::before { left: 20px; }
+  .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; align-items: flex-start; padding-left: 50px; }
+  .timeline-content { width: 100%; }
+  .timeline-dot { left: 20px; }
+  .timeline-year { left: 20px; transform: translateX(0) translateY(-35px); }
+  /* BA Slider */
+  .ba-wrapper { height: 220px; }
+  /* Navbar logo */
+  .logo-text { font-size: 1.1rem; }
+  .logo-icon { width: 42px !important; height: 42px !important; }
+  /* Comparison table scroll */
+  .comparison-table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Modal */
+  .modal { padding: 20px; margin: 10px; width: calc(100% - 20px); max-height: 90vh; overflow-y: auto; }
+  /* Buttons */
+  .btn { padding: 10px 18px; font-size: 0.85rem; }
+  /* Scroll reveal - disable heavy 3D on mobile */
+  .reveal { transform: translateY(30px) !important; }
+  .reveal-left { transform: translateX(-30px) !important; }
+  .reveal-right { transform: translateX(30px) !important; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.7rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .extra-services-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(1) { grid-row: auto; }
+  .gallery-item:nth-child(4) { grid-column: auto; }
+  .about-features { grid-template-columns: 1fr; }
+  .modal { padding: 18px; }
+  .hero-stat { min-width: calc(50% - 20px); }
+  /* Preloader on small screens */
+  .preloader-logo { font-size: 3.5rem; }
+  .preloader-counter { font-size: 3rem; }
+  .preloader-bar-wrap { width: 260px; }
+  .preloader-orbit:nth-child(3),
+  .preloader-orbit:nth-child(4) { display: none; }
+  /* Cards full width */
+  .service-card, .blog-card, .case-card { margin-bottom: 0; }
+  .container { padding: 0 15px; }
+  .section { padding: 40px 0; }
+  /* Navbar */
+  .nav-actions .btn-primary { display: none; }
+  .logo-text { display: none; }
+  /* Footer */
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body data-theme="light" data-lang="en">
+
+<!-- Scroll Progress -->
+<div id="scrollProgress"></div>
+
+<!-- Preloader -->
+<div id="preloader">
+  <!-- Globe background -->
+  <div id="preloader-globe-bg">
+    <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <!-- Globe circle -->
+      <circle cx="400" cy="400" r="320" fill="none" stroke="rgba(100,160,255,0.6)" stroke-width="1.5"/>
+      <!-- Latitude lines -->
+      <ellipse cx="400" cy="400" rx="320" ry="80" fill="none" stroke="rgba(100,160,255,0.4)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="320" ry="160" fill="none" stroke="rgba(100,160,255,0.3)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="320" ry="240" fill="none" stroke="rgba(100,160,255,0.3)" stroke-width="1"/>
+      <!-- Longitude lines -->
+      <line x1="400" y1="80" x2="400" y2="720" stroke="rgba(100,160,255,0.4)" stroke-width="1"/>
+      <line x1="80" y1="400" x2="720" y2="400" stroke="rgba(100,160,255,0.4)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="100" ry="320" fill="none" stroke="rgba(100,160,255,0.3)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="200" ry="320" fill="none" stroke="rgba(100,160,255,0.3)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="280" ry="320" fill="none" stroke="rgba(100,160,255,0.25)" stroke-width="1"/>
+      <!-- Continents simplified -->
+      <path d="M320,260 Q360,240 390,255 Q410,250 430,265 Q450,280 440,310 Q430,330 410,340 Q380,350 355,335 Q330,320 320,295 Z" fill="rgba(100,200,120,0.35)" stroke="rgba(100,200,120,0.5)" stroke-width="1"/>
+      <path d="M260,320 Q290,300 320,310 Q340,320 345,345 Q340,370 315,380 Q285,385 265,365 Q248,345 260,320 Z" fill="rgba(100,200,120,0.3)" stroke="rgba(100,200,120,0.5)" stroke-width="1"/>
+      <path d="M440,350 Q480,340 510,355 Q535,370 530,400 Q520,425 495,430 Q460,435 440,415 Q425,395 440,350 Z" fill="rgba(100,200,120,0.3)" stroke="rgba(100,200,120,0.5)" stroke-width="1"/>
+      <path d="M350,420 Q390,415 410,435 Q420,455 405,475 Q380,490 355,475 Q335,458 350,420 Z" fill="rgba(100,200,120,0.25)" stroke="rgba(100,200,120,0.4)" stroke-width="1"/>
+      <path d="M460,280 Q490,268 510,280 Q525,295 515,315 Q500,328 478,322 Q460,310 460,280 Z" fill="rgba(100,200,120,0.25)" stroke="rgba(100,200,120,0.4)" stroke-width="1"/>
+    </svg>
+    <!-- Orbit rings -->
+    <div class="preloader-orbit"></div>
+    <div class="preloader-orbit"></div>
+    <div class="preloader-orbit"></div>
+    <div class="preloader-orbit"></div>
+  </div>
+  <!-- Floating particles -->
+  <div class="preloader-particles" id="preloaderParticles"></div>
+  <!-- Main content -->
+  <div id="preloader-content">
+    <div class="preloader-logo"><span class="s1">S</span><span class="s2">S</span></div>
+    <div class="preloader-brand">Smart Shipping Services</div>
+    <div class="preloader-slogan">Choose Smart with Smart Services</div>
+    <div class="preloader-counter"><span id="preCounterNum">0</span><span class="preloader-counter-pct">%</span></div>
+    <div class="preloader-bar-wrap"><div class="preloader-bar" id="preloaderBar"></div></div>
+    <div class="preloader-text" id="preloaderText">جارٍ تحميل خدمة الشحن الذكي...</div>
+  </div>
+</div>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:011-2158820">📞 011-2158820</a>
+      <a href="tel:0991019403">📱 0991019403</a>
+      <span>📍 Free Zone – Damascus</span>
+      <a href="mailto:smartshippingservice558@gmail.com">✉️ smartshippingservice558@gmail.com</a>
+    </div>
+    <div class="top-bar-right">
+      <a href="https://www.facebook.com/SmartShippingService" target="_blank" class="social-link" title="Facebook"></a>
+      <a href="https://www.instagram.com/smartshippingservice/" target="_blank" class="social-link" title="Instagram"></a>
+      <a href="https://wa.me/963991019403" target="_blank" class="social-link" title="WhatsApp"></a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+      <button class="lang-toggle" onclick="toggleLang()" title="Toggle Language">AR</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo" onclick="showPage('home'); return false;">
+      <div class="logo-icon"><span class="ls1">S</span><span class="ls2">S</span></div>
+      <div class="logo-text">Smart<span>Shipping</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="active" data-page="home" onclick="showPage('home'); return false;">Home</a>
+      <a href="#" data-page="about" onclick="showPage('about'); return false;">About</a>
+      <a href="#" data-page="services" onclick="showPage('services'); return false;">Services</a>
+      <a href="#" data-page="network" onclick="showPage('network'); return false;">Network</a>
+      <a href="#" data-page="contact" onclick="showPage('contact'); return false;">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openModal('auth')">Login</button>
+      <button class="btn btn-primary" onclick="showPage('contact')">Get Quote</button>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobile()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); toggleMobile();">🏠 Home</a>
+  <a href="#" onclick="showPage('about'); toggleMobile();">ℹ️ About Us</a>
+  <a href="#" onclick="showPage('services'); toggleMobile();">🚢 Services</a>
+  <a href="#" onclick="showPage('network'); toggleMobile();">🌍 Network</a>
+  <a href="#" onclick="showPage('contact'); toggleMobile();">📩 Contact</a>
+  <a href="#" onclick="openModal('auth'); toggleMobile();">🔐 Login / Register</a>
+</div>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<div class="page-section active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5eb19?w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=1920&q=80')"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> Global Logistics Partner Since 2010</div>
+      <h1>Smart <span>Shipping</span><br>Services</h1>
+      <p>International CARGO Freight & Logistics. Connecting Damascus, Dubai, Jordan, Beirut, Europe, and the Far East with reliable, fast, and secure shipping solutions.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-yellow" onclick="showPage('services')">Our Services →</button>
+        <button class="btn btn-ghost" onclick="showPage('contact')">Get a Quote</button>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat"><h3 id="heroStat1">0</h3><p>Years Experience</p></div>
+        <div class="hero-stat"><h3 id="heroStat2">0</h3><p>Countries Served</p></div>
+        <div class="hero-stat"><h3 id="heroStat3">0</h3><p>Global Partners</p></div>
+        <div class="hero-stat"><h3 id="heroStat4">0</h3><p>Shipments / Year</p></div>
+      </div>
+    </div>
+    <div class="hero-slider-controls">
+      <div class="slider-dot active" onclick="goToSlide(0)"></div>
+      <div class="slider-dot" onclick="goToSlide(1)"></div>
+      <div class="slider-dot" onclick="goToSlide(2)"></div>
+      <div class="slider-dot" onclick="goToSlide(3)"></div>
+    </div>
+    <!-- 3D Globe -->
+    <canvas id="hero-globe-canvas"></canvas>
+    <!-- 3D Floating Badges -->
+    <div class="hero-float-badge hfb1"><span>🚢</span>Ocean Freight</div>
+    <div class="hero-float-badge hfb2"><span>✈️</span>Air Freight</div>
+    <div class="hero-float-badge hfb3"><span>🌍</span>150+ Countries</div>
+  </section>
+
+  <!-- Quick Services -->
+  <section class="section" id="quickServices">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">What We Offer</div>
+        <h2>Our Core Services</h2>
+        <p>Comprehensive logistics solutions tailored to your global shipping needs</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🚢</div>
+          <h3>Ocean Freight</h3>
+          <p>Full container load (FCL) and less-than-container load (LCL) services with competitive rates through major international carriers.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">✈️</div>
+          <h3>Air Freight</h3>
+          <p>Safe transport and careful handling of fragile and sensitive cargo with optimal aircraft solutions for your freight requirements.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🚛</div>
+          <h3>Land Freight</h3>
+          <p>Wide range of transport solutions with a large fleet of trucks, trailers & pickups across Syria, Lebanon, Jordan & Gulf ports.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📋</div>
+          <h3>Customs Clearance</h3>
+          <p>Professional customs clearance in Lattakia, Tartous, Beirut, Aqaba ports with seamless documentation and delivery.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🏭</div>
+          <h3>Warehousing</h3>
+          <p>Warehousing facilities in Damascus, Beirut, Jordan, Dubai, China, Italy, Germany with skilled supply chain management teams.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🌐</div>
+          <h3>Global Logistics</h3>
+          <p>Integrated logistics network across Middle East, Europe, Africa, and Far East with scalable, direct technology platforms.</p>
+          <a href="#" class="service-link" onclick="showPage('services'); return false;">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Testimonials</div>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-slider reveal">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">Smart Shipping has transformed our supply chain. Their ocean freight service is reliable, and customs clearance is seamless. They've been our trusted partner for over 5 years.</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AK</div>
+              <div class="testimonial-info"><h4>Ahmad Khalil</h4><p>CEO, Damascus Trading Co.</p></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-quote">Exceptional air freight services! They handled our sensitive electronics shipment from China to Damascus with utmost care. Highly professional team with great communication.</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">MR</div>
+              <div class="testimonial-info"><h4>Maria Rodriguez</h4><p>Logistics Director, EuroTech GmbH</p></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-quote">Their warehousing solutions in Dubai and Germany have simplified our distribution process across the Middle East and Europe. Smart Shipping truly delivers smart solutions.</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">OS</div>
+              <div class="testimonial-info"><h4>Omar Suleiman</h4><p>Operations Manager, Gulf Imports LLC</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-controls">
+          <div class="testimonial-dot active" onclick="goToTestimonial(0)"></div>
+          <div class="testimonial-dot" onclick="goToTestimonial(1)"></div>
+          <div class="testimonial-dot" onclick="goToTestimonial(2)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Callback -->
+  <section class="callback-section">
+    <div class="container">
+      <div class="callback-content">
+        <div class="callback-text">
+          <h3>Request a Callback</h3>
+          <p>Enter your phone number and we'll call you back within 30 minutes</p>
+        </div>
+        <div class="callback-form">
+          <input type="tel" placeholder="Your Phone Number" id="callbackPhone">
+          <button class="btn btn-primary" onclick="requestCallback()">Request Call →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== PAGE 2: ABOUT ===== -->
+<div class="page-section" id="page-about">
+
+  <!-- About Hero -->
+  <section class="section section-blue">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline" style="color: var(--yellow);">About Us</div>
+        <h2>Who We Are</h2>
+        <p style="color: rgba(255,255,255,0.8);">Smart Shipping Services is a global leader in international transport & logistics, constantly adapting to our customers' changing needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="section">
+    <div class="container">
+      <div class="about-grid reveal">
+        <div class="about-image reveal-left">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="Smart Shipping Operations">
+          <div class="about-image-badge"><span>14+</span>Years Experience</div>
+        </div>
+        <div class="about-content reveal-right">
+          <h3>Your Trusted Global Logistics Partner</h3>
+          <p>Smart Shipping Services has enriched its expertise to become one of the best logistics and freight forwarding partners in the world with an integrated logistics network in Africa, Middle East, Europe, and Far East.</p>
+          <p>Smart delivers value by offering fast, quality, and best delivery services in air, sea, land freight and customs clearance via a network of partners. Our scalable, direct services and technology platforms, combined with a team of skilled sales and operations professionals, provide the best, safe, and fast service.</p>
+          <div class="about-features">
+            <div class="about-feature"><span class="icon">✓</span> Sea Freight (FCL & LCL)</div>
+            <div class="about-feature"><span class="icon">✓</span> Air Freight Solutions</div>
+            <div class="about-feature"><span class="icon">✓</span> Land Transportation</div>
+            <div class="about-feature"><span class="icon">✓</span> Customs Clearance</div>
+            <div class="about-feature"><span class="icon">✓</span> Global Warehousing</div>
+            <div class="about-feature"><span class="icon">✓</span> Supply Chain Management</div>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('services')">Explore Services →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Our Journey</div>
+        <h2>Company Timeline</h2>
+        <p>Key milestones in our journey to becoming a global logistics leader</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <h4>🏗️ Foundation</h4>
+            <p>Smart Shipping Services was established in the Free Zone of Damascus, starting with local customs clearance and domestic freight services.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2010</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <h4>🌊 Ocean Freight Launch</h4>
+            <p>Expanded into international ocean freight, establishing partnerships with major container carriers for FCL and LCL services.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2013</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <h4>✈️ Air Freight & Regional Expansion</h4>
+            <p>Launched air freight services and expanded operations to Lebanon, Jordan, and Dubai with local offices and warehouses.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2016</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <h4>🌍 Global Network</h4>
+            <p>Established warehouse facilities in China, Italy, and Germany. Built a comprehensive global logistics network spanning 3 continents.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2019</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <h4>🚀 Digital Transformation</h4>
+            <p>Implemented cutting-edge tracking systems and digital platforms, serving 25+ countries with 200+ global partners.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="section section-blue" id="stats">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline" style="color: var(--yellow);">Numbers Speak</div>
+        <h2>Our Achievements</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-icon">📅</div>
+          <div class="stat-number counter" data-target="14">0</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-number counter" data-target="25">0</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">🤝</div>
+          <div class="stat-number counter" data-target="200">0</div>
+          <div class="stat-label">Global Partners</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">📦</div>
+          <div class="stat-number counter" data-target="15000">0</div>
+          <div class="stat-label">Shipments Delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Success Stories</div>
+        <h2>Case Studies</h2>
+        <p>Real-world examples of how we deliver results for our clients</p>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card reveal">
+          <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')">
+            <div class="case-badge">Sea Freight</div>
+          </div>
+          <div class="case-body">
+            <h3>Damascus-Shanghai Container Route Optimization</h3>
+            <p>Reduced transit time by 30% and costs by 22% for a major textile importer through optimized routing and carrier partnerships.</p>
+            <div class="case-result">
+              <div class="case-result-item"><div class="val">30%</div><div class="lbl">Faster Transit</div></div>
+              <div class="case-result-item"><div class="val">22%</div><div class="lbl">Cost Savings</div></div>
+              <div class="case-result-item"><div class="val">500+</div><div class="lbl">Containers/Year</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-card reveal">
+          <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80')">
+            <div class="case-badge">Warehousing</div>
+          </div>
+          <div class="case-body">
+            <h3>Multi-Hub Distribution Network Setup</h3>
+            <p>Designed a 4-country warehouse network enabling same-region delivery within 48 hours for an electronics distributor.</p>
+            <div class="case-result">
+              <div class="case-result-item"><div class="val">48h</div><div class="lbl">Delivery Time</div></div>
+              <div class="case-result-item"><div class="val">4</div><div class="lbl">Countries</div></div>
+              <div class="case-result-item"><div class="val">99.2%</div><div class="lbl">Accuracy</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-card reveal">
+          <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80')">
+            <div class="case-badge">Air Freight</div>
+          </div>
+          <div class="case-body">
+            <h3>Emergency Medical Equipment Delivery</h3>
+            <p>Coordinated urgent air shipment of medical equipment from Germany to Damascus within 72 hours including full customs clearance.</p>
+            <div class="case-result">
+              <div class="case-result-item"><div class="val">72h</div><div class="lbl">Door to Door</div></div>
+              <div class="case-result-item"><div class="val">100%</div><div class="lbl">On-time</div></div>
+              <div class="case-result-item"><div class="val">0</div><div class="lbl">Damage Claims</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== PAGE 3: SERVICES ===== -->
+<div class="page-section" id="page-services">
+
+  <!-- Services Hero -->
+  <section class="section section-blue">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline" style="color: var(--yellow);">Our Services</div>
+        <h2>Comprehensive Logistics Solutions</h2>
+        <p style="color: rgba(255,255,255,0.8);">Choose Smart with Smart Services – Your complete freight and logistics partner</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Services -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Ocean Freight -->
+      <div class="about-grid reveal" style="margin-bottom: 80px;">
+        <div class="about-image reveal-left">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Ocean Freight">
+        </div>
+        <div class="about-content reveal-right">
+          <h3>🚢 Ocean Freight</h3>
+          <p>Our Ocean Freight Management team handles movement of cargo from/to any global origin destination in the world, supporting all kinds of goods using various containers based on customer requirements (LCL, FCL).</p>
+          <p>We provide customs clearance in Lattakia, Tartous, Beirut, Aqaba Ports for Door-to-Door service, accompanied by excellent relationships with international leading carrier companies ensuring competitive rates, high quality services, and regular scheduled movements with reputed carriers.</p>
+          <div class="about-features">
+            <div class="about-feature"><span class="icon">✓</span> FCL & LCL Services</div>
+            <div class="about-feature"><span class="icon">✓</span> Global Coverage</div>
+            <div class="about-feature"><span class="icon">✓</span> Competitive Rates</div>
+            <div class="about-feature"><span class="icon">✓</span> Door to Door</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Air Freight -->
+      <div class="about-grid reveal" style="margin-bottom: 80px;">
+        <div class="about-content reveal-left">
+          <h3>✈️ Air Freight</h3>
+          <p>Smart Shipping Air Freight Service can facilitate the safe transport and careful handling of fragile and sensitive cargo. Our expert team will find the optimal aircraft for your freight requirements, based on volume, timings, and destination.</p>
+          <p>We provide Door-to-Door services for all kinds of goods with complete documentation and clearance. Whatever you choose, we make sure you can track your cargo along the way and stay up to date on its status.</p>
+          <div class="about-features">
+            <div class="about-feature"><span class="icon">✓</span> Sensitive Cargo</div>
+            <div class="about-feature"><span class="icon">✓</span> Real-time Tracking</div>
+            <div class="about-feature"><span class="icon">✓</span> Express Delivery</div>
+            <div class="about-feature"><span class="icon">✓</span> Full Documentation</div>
+          </div>
+        </div>
+        <div class="about-image reveal-right">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" alt="Air Freight">
+        </div>
+      </div>
+
+      <!-- Land Freight -->
+      <div class="about-grid reveal" style="margin-bottom: 80px;">
+        <div class="about-image reveal-left">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80" alt="Land Freight">
+        </div>
+        <div class="about-content reveal-right">
+          <h3>🚛 Land Freight</h3>
+          <p>Smart Shipping offers customers a wide range of transport solutions for a variety of cargo. We have a large fleet of trucks, trailers & pickups which gives us flexibility and control to handle any transportation jobs from Syria, Lebanon, Jordan & Gulf Ports.</p>
+          <p>We provide standardized surface transportation services precisely coordinated with the growing needs of industry and commerce, with an assurance of safe handling of goods. We aim to deliver goods in flawless condition.</p>
+          <div class="about-features">
+            <div class="about-feature"><span class="icon">✓</span> Large Fleet</div>
+            <div class="about-feature"><span class="icon">✓</span> Regional Coverage</div>
+            <div class="about-feature"><span class="icon">✓</span> Safe Handling</div>
+            <div class="about-feature"><span class="icon">✓</span> Reliable Delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warehousing -->
+      <div class="about-grid reveal" style="margin-bottom: 60px;">
+        <div class="about-content reveal-left">
+          <h3>🏭 Warehousing</h3>
+          <p>Smart Shipping provides warehousing facilities with skilled and trained teams to manage entire supply chains and defined areas of your logistics from supplier to delivery to customer.</p>
+          <p>Our warehouse is the hub of operation and provides comprehensive supply chain solutions that suit our customer needs.</p>
+          <div class="about-features">
+            <div class="about-feature"><span class="icon">✓</span> Damascus</div>
+            <div class="about-feature"><span class="icon">✓</span> Beirut</div>
+            <div class="about-feature"><span class="icon">✓</span> Jordan</div>
+            <div class="about-feature"><span class="icon">✓</span> Dubai</div>
+            <div class="about-feature"><span class="icon">✓</span> China</div>
+            <div class="about-feature"><span class="icon">✓</span> Italy & Germany</div>
+          </div>
+        </div>
+        <div class="about-image reveal-right">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="Warehousing">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extra Services -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Extra Services</div>
+        <h2>We Also Provide</h2>
+      </div>
+      <div class="extra-services-grid">
+        <div class="extra-service-item reveal"><div class="es-icon">📦</div><h4>Bulk Shipment</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">🏗️</div><h4>Project Handling</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">📋</div><h4>Custom Clearance</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">📮</div><h4>Small Parcel Services</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">🔄</div><h4>Multimodal Operations</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">🕐</div><h4>7 Days – 365 Days Support</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">⚠️</div><h4>Dangerous Shipments (DGR)</h4></div>
+        <div class="extra-service-item reveal"><div class="es-icon">🔀</div><h4>Export & Import Consolidations</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Comparison Table -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Compare</div>
+        <h2>Service Comparison</h2>
+        <p>Find the right shipping solution for your needs</p>
+      </div>
+      <div class="comparison-table-wrapper reveal">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>🚢 Sea Freight</th>
+              <th>✈️ Air Freight</th>
+              <th>🚛 Land Freight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Speed</td><td>15-45 days</td><td>1-5 days</td><td>3-10 days</td></tr>
+            <tr><td>Cost Efficiency</td><td><span class="check">★★★</span></td><td><span class="check">★</span></td><td><span class="check">★★</span></td></tr>
+            <tr><td>Large Cargo</td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>Fragile Items</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>DGR Handling</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>Door to Door</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>Real-time Tracking</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>Customs Clearance</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+            <tr><td>Best For</td><td>Large Volume</td><td>Urgent / Sensitive</td><td>Regional</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before/After -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Results</div>
+        <h2>Before & After Smart Shipping</h2>
+        <p>See the difference our logistics solutions make</p>
+      </div>
+      <div class="ba-container reveal">
+        <div class="ba-wrapper" id="baWrapper">
+          <div class="ba-before" style="background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5eb19?w=800&q=80&sat=-100')"></div>
+          <div class="ba-after" style="background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5eb19?w=800&q=80')"></div>
+          <div class="ba-slider" id="baSlider"></div>
+        </div>
+        <div class="ba-labels">
+          <span>Before: Complex & Slow</span>
+          <span>After: Smart & Efficient</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== PAGE 4: NETWORK ===== -->
+<div class="page-section" id="page-network">
+
+  <!-- Network Hero -->
+  <section class="section section-blue">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline" style="color: var(--yellow);">Global Reach</div>
+        <h2>Our Worldwide Network</h2>
+        <p style="color: rgba(255,255,255,0.8);">Connected across continents with partners and warehouses in strategic locations</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Interactive Map</div>
+        <h2>Global Logistics Network</h2>
+        <p>Our presence spans the Middle East, Europe, and Far East</p>
+      </div>
+      <div class="map-points reveal">
+        <div class="map-grid"></div>
+        <!-- SVG shipping lines -->
+        <svg class="map-lines" viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <path d="M480,230 Q550,180 620,210" stroke="rgba(245,166,35,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M480,230 Q400,200 350,220" stroke="rgba(245,166,35,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M480,230 Q600,280 700,220" stroke="rgba(245,166,35,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M480,230 Q450,260 430,250" stroke="rgba(245,166,35,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M480,230 Q500,250 520,240" stroke="rgba(245,166,35,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M480,230 Q750,260 850,230" stroke="rgba(245,166,35,0.2)" stroke-width="1.5" fill="none" stroke-dasharray="8,4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="3s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+        <!-- Map Points -->
+        <div class="map-point" style="left: 48%; top: 44%;"><div class="dot"></div><div class="label">🇸🇾 Damascus (HQ)</div></div>
+        <div class="map-point" style="left: 46%; top: 42%;"><div class="dot" style="background: #5B8DEF; width: 10px; height: 10px;"></div><div class="label">🇱🇧 Beirut</div></div>
+        <div class="map-point" style="left: 47.5%; top: 47%;"><div class="dot" style="background: #5B8DEF; width: 10px; height: 10px;"></div><div class="label">🇯🇴 Jordan</div></div>
+        <div class="map-point" style="left: 54%; top: 50%;"><div class="dot" style="background: #5B8DEF; width: 10px; height: 10px;"></div><div class="label">🇦🇪 Dubai</div></div>
+        <div class="map-point" style="left: 37%; top: 35%;"><div class="dot" style="background: #10B981; width: 10px; height: 10px;"></div><div class="label">🇮🇹 Italy</div></div>
+        <div class="map-point" style="left: 35%; top: 30%;"><div class="dot" style="background: #10B981; width: 10px; height: 10px;"></div><div class="label">🇩🇪 Germany</div></div>
+        <div class="map-point" style="left: 78%; top: 42%;"><div class="dot" style="background: #EF4444; width: 10px; height: 10px;"></div><div class="label">🇨🇳 China</div></div>
+        <div class="map-point" style="left: 44%; top: 38%;"><div class="dot" style="background: #10B981; width: 8px; height: 8px;"></div><div class="label">🇬🇷 Greece</div></div>
+        <div class="map-point" style="left: 42%; top: 34%;"><div class="dot" style="background: #10B981; width: 8px; height: 8px;"></div><div class="label">🇫🇷 France</div></div>
+        <div class="map-point" style="left: 50%; top: 48%;"><div class="dot" style="background: #5B8DEF; width: 8px; height: 8px;"></div><div class="label">🇸🇦 Saudi Arabia</div></div>
+      </div>
+
+      <div class="network-stats" style="margin-top: 50px;">
+        <div class="stat-card reveal" style="background: var(--gray-lighter); border-color: var(--gray-light);">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-number counter" data-target="25" style="color: var(--royal-blue);">0</div>
+          <div class="stat-label" style="color: var(--gray-medium);">Countries</div>
+        </div>
+        <div class="stat-card reveal" style="background: var(--gray-lighter); border-color: var(--gray-light);">
+          <div class="stat-icon">🏭</div>
+          <div class="stat-number counter" data-target="7" style="color: var(--royal-blue);">0</div>
+          <div class="stat-label" style="color: var(--gray-medium);">Warehouses</div>
+        </div>
+        <div class="stat-card reveal" style="background: var(--gray-lighter); border-color: var(--gray-light);">
+          <div class="stat-icon">🤝</div>
+          <div class="stat-number counter" data-target="200" style="color: var(--royal-blue);">0</div>
+          <div class="stat-label" style="color: var(--gray-medium);">Partners</div>
+        </div>
+        <div class="stat-card reveal" style="background: var(--gray-lighter); border-color: var(--gray-light);">
+          <div class="stat-icon">🚢</div>
+          <div class="stat-number counter" data-target="50" style="color: var(--royal-blue);">0</div>
+          <div class="stat-label" style="color: var(--gray-medium);">Shipping Routes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Gallery</div>
+        <h2>Our Operations</h2>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5eb19?w=600&q=80" alt="Cargo Ship">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&q=80" alt="Air Cargo">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="Warehouse">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80" alt="Trucks">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?w=600&q=80" alt="Port Operations">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80" alt="Container Yard">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Operations Center">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">Latest News</div>
+        <h2>Blog & Insights</h2>
+        <p>Stay updated with the latest in international shipping and logistics</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1526761122248-c31c93f8b2b9?w=600&q=80'); position:relative;">
+            <div class="blog-category">Shipping</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Jan 15, 2024</span><span>👤 Smart Team</span></div>
+            <h3>Top 5 Trends in International Shipping for 2024</h3>
+            <p>Discover the key trends shaping the global shipping industry, from digital transformation to sustainable logistics practices.</p>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80')">
+            <div class="blog-category">Logistics</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Feb 8, 2024</span><span>👤 Logistics Dept</span></div>
+            <h3>How to Optimize Your Supply Chain in the Middle East</h3>
+            <p>Expert strategies for businesses looking to streamline their supply chain operations across the MENA region.</p>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80')">
+            <div class="blog-category">Trade</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Mar 22, 2024</span><span>👤 Trade Team</span></div>
+            <h3>Understanding Customs Regulations: A Complete Guide</h3>
+            <p>Navigate the complexities of customs clearance with our comprehensive guide covering key regulations and best practices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== PAGE 5: CONTACT ===== -->
+<div class="page-section" id="page-contact">
+
+  <!-- Contact Hero -->
+  <section class="section section-blue">
+    <div class="container">
+      <div class="section-header">
+        <div class="overline" style="color: var(--yellow);">Get In Touch</div>
+        <h2>Contact Us</h2>
+        <p style="color: rgba(255,255,255,0.8);">Ready to ship? Get a free quote or reach out to our team</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 30px;">Let's Connect</h3>
+          <div class="contact-info-cards">
+            <div class="contact-info-card reveal">
+              <div class="icon-box">📍</div>
+              <div><h4>Address</h4><p>Free Zone – Damascus, Syria</p></div>
+            </div>
+            <div class="contact-info-card reveal">
+              <div class="icon-box">📞</div>
+              <div><h4>Phone</h4><p><a href="tel:011-2158820">011-2158820</a> / <a href="tel:011-2158810">011-2158810</a></p><p><a href="tel:0991019403">0991019403</a></p></div>
+            </div>
+            <div class="contact-info-card reveal">
+              <div class="icon-box">✉️</div>
+              <div><h4>Email</h4><p><a href="mailto:smartshippingservice558@gmail.com">smartshippingservice558@gmail.com</a></p></div>
+            </div>
+            <div class="contact-info-card reveal">
+              <div class="icon-box">💬</div>
+              <div><h4>WhatsApp</h4><p><a href="https://wa.me/963991019403" target="_blank">+963 991 019 403</a></p></div>
+            </div>
+            <div class="contact-info-card reveal">
+              <div class="icon-box">🕐</div>
+              <div><h4>Working Hours</h4><p>Saturday - Thursday: 9:00 AM - 5:00 PM</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <h3>Send Us a Message</h3>
+          <div id="contactMsg"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="contactName" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="contactEmail" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="contactPhone" placeholder="Your Phone">
+            </div>
+            <div class="form-group">
+              <label>Service</label>
+              <select id="contactService">
+                <option value="">Select a Service</option>
+                <option>Sea Freight</option>
+                <option>Air Freight</option>
+                <option>Land Freight</option>
+                <option>Customs Clearance</option>
+                <option>Warehousing</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contactMessage" placeholder="Tell us about your shipping needs..." rows="5"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitContact()" style="width: 100%;">Send Message →</button>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26520.46195920818!2d36.267!3d33.513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e6dc0c10e8b1%3A0x86e30b36928388a6!2sDamascus%2C%20Syria!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="overline">FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What areas does Smart Shipping serve?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">We serve Syria, Lebanon, Jordan, Dubai, Europe (Italy, Germany, France, Greece), and the Far East (China). Our global partner network extends our reach to over 25 countries worldwide.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What types of cargo do you handle?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">We handle all types of cargo including general merchandise, bulk shipments, dangerous goods (DGR), fragile items, perishables, electronics, machinery, and project cargo. Our team has expertise in handling specialized and sensitive shipments.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            How long does international shipping take?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">Transit times vary: Sea freight takes 15-45 days, air freight 1-5 days, and land freight 3-10 days depending on origin and destination. We offer express options for urgent shipments.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Do you provide customs clearance?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">Yes! We provide comprehensive customs clearance services at Lattakia, Tartous, Beirut, and Aqaba ports. Our experienced customs team handles all documentation, duties, and regulatory compliance for smooth clearance.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Can I track my shipment?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">Absolutely! We provide real-time tracking for all shipments across sea, air, and land freight. You'll receive updates at every milestone, and our customer service team is available for status inquiries.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What are your warehousing capabilities?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">We operate warehouses in Damascus, Beirut, Jordan, Dubai, China, Italy, and Germany. Our facilities offer inventory management, pick & pack, cross-docking, and full supply chain solutions.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            How do I get a shipping quote?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">You can request a free quote by filling out our contact form, calling us at 011-2158820, or messaging us on WhatsApp at +963 991 019 403. We typically respond within 2 hours during business hours.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom: 5px;">
+          <div class="logo-icon"><span class="ls1">S</span><span class="ls2">S</span></div>
+          <div class="logo-text" style="color: var(--white);">Smart<span>Shipping</span></div>
+        </div>
+        <p>Smart Shipping Services is a global leader in international transport & logistics, delivering value through fast, quality, and reliable freight solutions across the world.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/SmartShippingService" target="_blank" class="social-link" title="Facebook"></a>
+          <a href="https://www.instagram.com/smartshippingservice/" target="_blank" class="social-link" title="Instagram"></a>
+          <a href="https://wa.me/963991019403" target="_blank" title="WhatsApp">💬</a>
+          <a href="mailto:smartshippingservice558@gmail.com" title="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('services'); return false;">Sea Freight</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Air Freight</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Land Freight</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Customs Clearance</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Warehousing</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Project Handling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('network'); return false;">Global Network</a></li>
+          <li><a href="#" onclick="showPage('network'); return false;">Blog</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Careers</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span class="fc-icon">📍</span>
+          <span>Free Zone – Damascus, Syria</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="fc-icon">📞</span>
+          <span><a href="tel:011-2158820" style="color: rgba(255,255,255,0.7);">011-2158820</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="fc-icon">📱</span>
+          <span><a href="tel:0991019403" style="color: rgba(255,255,255,0.7);">0991019403</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="fc-icon">✉️</span>
+          <span><a href="mailto:smartshippingservice558@gmail.com" style="color: rgba(255,255,255,0.7); word-break: break-all;">smartshippingservice558@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Smart Shipping Services. All Rights Reserved.</span>
+      <span>Choose Smart with Smart Services</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/963991019403" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightboxImg" src="" alt="Gallery Image">
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Welcome</h3>
+      <div class="modal-close" onclick="closeModal('auth')">✕</div>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchAuthTab('login')">Login</div>
+      <div class="modal-tab" onclick="switchAuthTab('register')">Register</div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="tab-content active" id="loginTab">
+      <div id="loginMsg"></div>
+      <div class="form-group">
+        <label>Email or Username</label>
+        <input type="text" id="loginEmail" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-toggle">
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+          <span class="toggle-pw" onclick="togglePassword('loginPassword')">👁</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="handleLogin()" style="width: 100%; margin-top: 10px;">Login →</button>
+    </div>
+
+    <!-- Register Form -->
+    <div class="tab-content" id="registerTab">
+      <div id="registerMsg"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Company (Optional)</label>
+        <input type="text" id="regCompany" placeholder="Company name">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-toggle">
+          <input type="password" id="regPassword" placeholder="Create a password (min 6 chars)">
+          <span class="toggle-pw" onclick="togglePassword('regPassword')">👁</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="regConfirm" placeholder="Confirm your password">
+      </div>
+      <button class="btn btn-primary" onclick="handleRegister()" style="width: 100%; margin-top: 10px;">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== PRELOADER =====
+(function() {
+  // Generate particles
+  const container = document.getElementById('preloaderParticles');
+  for (let i = 0; i < 18; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'p-dot';
+    const size = Math.random() * 5 + 2;
+    dot.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*6+5}s;
+      animation-delay:${Math.random()*5}s;
+      opacity:${Math.random()*0.6+0.2};
+    `;
+    container.appendChild(dot);
+  }
+
+  const messages = [
+    'جارٍ تحميل خدمة الشحن الذكي...',
+    'جارٍ الاتصال بالشبكة العالمية...',
+    'جارٍ تحميل بيانات الشحن...',
+    'جارٍ الاستعداد للإقلاع...',
+    'مرحباً بك في Smart Shipping!'
+  ];
+
+  const counterEl = document.getElementById('preCounterNum');
+  const barEl = document.getElementById('preloaderBar');
+  const textEl = document.getElementById('preloaderText');
+  let current = 0;
+
+  const interval = setInterval(() => {
+    current += Math.floor(Math.random() * 3) + 1;
+    if (current >= 100) current = 100;
+
+    counterEl.textContent = current;
+    barEl.style.width = current + '%';
+
+    const msgIdx = Math.floor((current / 100) * (messages.length - 1));
+    textEl.textContent = messages[msgIdx];
+
+    if (current >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+        animateHeroStats();
+      }, 600);
+    }
+  }, 38);
+})();
+
+// ===== SCROLL PROGRESS =====
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = (scrollTop / docHeight) * 100;
+  document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+  // Back to top
+  const btt = document.getElementById('backToTop');
+  if (scrollTop > 500) { btt.classList.add('visible'); } else { btt.classList.remove('visible'); }
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  if (scrollTop > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+});
+
+// ===== PAGE NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.querySelector(`.nav-links a[data-page="${page}"]`)?.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-trigger animations
+  setTimeout(() => {
+    observeElements();
+    if (page === 'about' || page === 'network') { startCounters(); }
+  }, 300);
+}
+
+// ===== HERO SLIDER =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const sliderDots = document.querySelectorAll('.slider-dot');
+
+function goToSlide(index) {
+  slides[currentSlide].classList.remove('active');
+  sliderDots[currentSlide].classList.remove('active');
+  currentSlide = index;
+  slides[currentSlide].classList.add('active');
+  sliderDots[currentSlide].classList.add('active');
+}
+
+setInterval(() => {
+  goToSlide((currentSlide + 1) % slides.length);
+}, 5000);
+
+// ===== HERO STATS ANIMATION =====
+function animateHeroStats() {
+  animateValue('heroStat1', 0, 14, 2000, '+');
+  animateValue('heroStat2', 0, 25, 2000, '+');
+  animateValue('heroStat3', 0, 200, 2000, '+');
+  animateValue('heroStat4', 0, 15, 2000, 'K+');
+}
+
+function animateValue(id, start, end, duration, suffix = '') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const range = end - start;
+  const startTime = performance.now();
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(start + range * eased);
+    el.textContent = current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ===== TESTIMONIALS =====
+let currentTestimonial = 0;
+const testimonialTrack = document.getElementById('testimonialTrack');
+const testDots = document.querySelectorAll('.testimonial-dot');
+
+function goToTestimonial(index) {
+  currentTestimonial = index;
+  testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+  testDots.forEach((d, i) => d.classList.toggle('active', i === index));
+}
+setInterval(() => { goToTestimonial((currentTestimonial + 1) % 3); }, 6000);
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+  document.getElementById('hamburger').classList.toggle('active');
+  document.getElementById('mobileMenu').classList.toggle('active');
+  document.getElementById('mobileOverlay').classList.toggle('active');
+}
+
+// ===== THEME TOGGLE =====
+function toggleTheme() {
+  const body = document.body;
+  const current = body.getAttribute('data-theme');
+  const newTheme = current === 'dark' ? 'light' : 'dark';
+  body.setAttribute('data-theme', newTheme);
+  document.querySelector('.theme-toggle').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.body.setAttribute('data-theme', savedTheme);
+  if (savedTheme === 'dark') document.querySelector('.theme-toggle').textContent = '☀️';
+}
+
+// ===== LANGUAGE TOGGLE =====
+function toggleLang() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-lang') || 'en';
+  const newLang = current === 'en' ? 'ar' : 'en';
+  html.setAttribute('data-lang', newLang);
+  html.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');
+  document.querySelector('.lang-toggle').textContent = newLang === 'ar' ? 'EN' : 'AR';
+}
+
+// ===== FAQ =====
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('active'));
+  if (!isActive) item.classList.add('active');
+}
+
+// ===== MODAL =====
+function openModal(type) {
+  document.getElementById('authModal').classList.add('active');
+}
+function closeModal(type) {
+  document.getElementById('authModal').classList.remove('active');
+}
+function switchAuthTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach((t, i) => {
+    t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+  });
+  document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+  document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+  document.getElementById('modalTitle').textContent = tab === 'login' ? 'Welcome Back' : 'Create Account';
+}
+
+// ===== AUTH SYSTEM =====
+function getUsers() {
+  return JSON.parse(localStorage.getItem('ss_users') || '[]');
+}
+function saveUsers(users) {
+  localStorage.setItem('ss_users', JSON.stringify(users));
+}
+function setSession(user) {
+  sessionStorage.setItem('ss_session', JSON.stringify(user));
+}
+function getSession() {
+  return JSON.parse(sessionStorage.getItem('ss_session') || 'null');
+}
+
+function showMsg(elId, msg, type) {
+  const el = document.getElementById(elId);
+  el.className = 'form-message ' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email || !password) { showMsg('loginMsg', 'Please fill in all fields.', 'error'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => (u.email === email || u.name === email) && u.password === btoa(password));
+
+  if (user) {
+    setSession({ name: user.name, email: user.email, company: user.company });
+    showMsg('loginMsg', `Welcome back, ${user.name}!`, 'success');
+    setTimeout(() => { closeModal('auth'); updateAuthUI(); }, 1500);
+  } else {
+    showMsg('loginMsg', 'Invalid email/username or password.', 'error');
+  }
+}
+
+function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const company = document.getElementById('regCompany').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('regConfirm').value;
+
+  if (!name || !email || !password) { showMsg('registerMsg', 'Please fill in all required fields.', 'error'); return; }
+  if (password.length < 6) { showMsg('registerMsg', 'Password must be at least 6 characters.', 'error'); return; }
+  if (password !== confirm) { showMsg('registerMsg', 'Passwords do not match.', 'error'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { showMsg('registerMsg', 'Please enter a valid email.', 'error'); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { showMsg('registerMsg', 'Email already registered.', 'error'); return; }
+
+  users.push({ name, email, company, password: btoa(password), created: new Date().toISOString() });
+  saveUsers(users);
+
+  showMsg('registerMsg', 'Account created successfully! You can now login.', 'success');
+  setTimeout(() => { switchAuthTab('login'); }, 2000);
+}
+
+function updateAuthUI() {
+  const session = getSession();
+  const loginBtn = document.querySelector('.nav-actions .btn-outline');
+  if (session && loginBtn) {
+    loginBtn.textContent = `👤 ${session.name}`;
+    loginBtn.onclick = () => { sessionStorage.removeItem('ss_session'); updateAuthUI(); };
+  } else if (loginBtn) {
+    loginBtn.textContent = 'Login';
+    loginBtn.onclick = () => openModal('auth');
+  }
+}
+
+function togglePassword(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+// Init auth UI
+updateAuthUI();
+
+// ===== CONTACT FORM =====
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+
+  if (!name || !email || !message) {
+    document.getElementById('contactMsg').className = 'form-message error';
+    document.getElementById('contactMsg').textContent = 'Please fill in all required fields.';
+    document.getElementById('contactMsg').style.display = 'block';
+    return;
+  }
+
+  document.getElementById('contactMsg').className = 'form-message success';
+  document.getElementById('contactMsg').textContent = 'Thank you! Your message has been sent. We will contact you shortly.';
+  document.getElementById('contactMsg').style.display = 'block';
+
+  // Clear form
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactPhone').value = '';
+  document.getElementById('contactMessage').value = '';
+  document.getElementById('contactService').value = '';
+}
+
+function requestCallback() {
+  const phone = document.getElementById('callbackPhone').value.trim();
+  if (!phone) { alert('Please enter your phone number.'); return; }
+  alert('Thank you! We will call you back at ' + phone + ' within 30 minutes.');
+  document.getElementById('callbackPhone').value = '';
+}
+
+// ===== LIGHTBOX =====
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// ===== SCROLL REVEAL =====
+function observeElements() {
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+}
+observeElements();
+
+// ===== COUNTERS =====
+let countersStarted = false;
+function startCounters() {
+  const counters = document.querySelectorAll('.page-section.active .counter');
+  counters.forEach(counter => {
+    const target = parseInt(counter.getAttribute('data-target'));
+    animateCounter(counter, 0, target, 2000);
+  });
+}
+
+function animateCounter(el, start, end, duration) {
+  const range = end - start;
+  const startTime = performance.now();
+  function update(time) {
+    const elapsed = time - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(start + range * eased).toLocaleString() + '+';
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// Observe stats sections
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counters = entry.target.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        animateCounter(counter, 0, target, 2000);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('#stats, .network-stats').forEach(el => {
+  if (el) statsObserver.observe(el);
+});
+
+// ===== BEFORE/AFTER SLIDER =====
+const baWrapper = document.getElementById('baWrapper');
+const baSlider = document.getElementById('baSlider');
+const baBefore = document.querySelector('.ba-before');
+
+if (baWrapper) {
+  let isDragging = false;
+
+  function updateBA(x) {
+    const rect = baWrapper.getBoundingClientRect();
+    let percent = ((x - rect.left) / rect.width) * 100;
+    percent = Math.max(0, Math.min(100, percent));
+    baBefore.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+    baSlider.style.left = percent + '%';
+  }
+
+  baWrapper.addEventListener('mousedown', (e) => { isDragging = true; updateBA(e.clientX); });
+  window.addEventListener('mousemove', (e) => { if (isDragging) updateBA(e.clientX); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  baWrapper.addEventListener('touchstart', (e) => { isDragging = true; updateBA(e.touches[0].clientX); });
+  baWrapper.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); updateBA(e.touches[0].clientX); } });
+  window.addEventListener('touchend', () => { isDragging = false; });
+}
+
+// ===== CLOSE MODAL ON OUTSIDE CLICK =====
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('auth');
+});
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal('auth');
+    closeLightbox();
+  }
+});
+
+// ===== SMOOTH SECTION TRANSITIONS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (href !== '#') {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+console.log('%c🚢 Smart Shipping Services', 'color: #1B3A7B; font-size: 20px; font-weight: bold;');
+console.log('%cChoose Smart with Smart Services', 'color: #F5A623; font-size: 14px;');
+</script>
+
+</body>
+</html>
+<!-- Three.js 3D Globe -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===== 3D GLOBE =====
+(function() {
+  const canvas = document.getElementById('hero-globe-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+  const W = 420, H = 420;
+  canvas.width = W; canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+  camera.position.z = 2.8;
+
+  const texCanvas = document.createElement('canvas');
+  texCanvas.width = 1024; texCanvas.height = 512;
+  const ctx = texCanvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0,0,0,512);
+  grad.addColorStop(0,'#0a1f5c'); grad.addColorStop(0.5,'#0d2d6e'); grad.addColorStop(1,'#061236');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,1024,512);
+  ctx.strokeStyle='rgba(100,160,255,0.2)'; ctx.lineWidth=0.8;
+  for(let i=-80;i<=80;i+=20){const y=(90-i)/180*512;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1024,y);ctx.stroke();}
+  for(let i=-180;i<=180;i+=20){const x=(i+180)/360*1024;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();}
+  ctx.fillStyle='rgba(34,180,100,0.5)'; ctx.strokeStyle='rgba(50,220,120,0.6)'; ctx.lineWidth=1.5;
+  const continents=[
+    [[150,80],[250,80],[280,160],[240,220],[180,230],[130,180],[120,130]],
+    [[200,230],[260,230],[270,340],[230,400],[190,360],[185,280]],
+    [[460,70],[540,70],[560,140],[520,160],[470,155],[450,110]],
+    [[460,160],[560,160],[575,290],[540,370],[490,380],[450,290],[445,200]],
+    [[540,60],[760,60],[820,150],[780,200],[700,210],[620,200],[560,160],[540,100]],
+    [[710,300],[790,290],[810,360],[760,390],[700,370],[680,320]]
+  ];
+  continents.forEach(pts=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();});
+  ctx.fillStyle='#F5A623';
+  [[480,130],[500,145],[640,130],[760,120],[350,140],[220,130],[200,260],[530,210],[720,300]].forEach(([x,y])=>{
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(245,166,35,0.3)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.stroke();
+  });
+  const texture = new THREE.CanvasTexture(texCanvas);
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(1,64,64), new THREE.MeshPhongMaterial({map:texture,transparent:true,opacity:0.95,shininess:25}));
+  scene.add(globe);
+  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.07,32,32), new THREE.MeshPhongMaterial({color:0x4488ff,transparent:true,opacity:0.07,side:THREE.BackSide}));
+  scene.add(atm);
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.18,0.012,8,100), new THREE.MeshBasicMaterial({color:0xF5A623,transparent:true,opacity:0.55}));
+  ring1.rotation.x=Math.PI/2; scene.add(ring1);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.3,0.007,8,100), new THREE.MeshBasicMaterial({color:0x4488ff,transparent:true,opacity:0.25}));
+  ring2.rotation.x=0.6; ring2.rotation.y=0.3; scene.add(ring2);
+  const orbitDots=[];
+  for(let i=0;i<6;i++){
+    const d=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8),new THREE.MeshBasicMaterial({color:0xF5A623}));
+    d.userData={angle:(i/6)*Math.PI*2,radius:1.3,speed:0.008+i*0.002};
+    orbitDots.push(d); scene.add(d);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff,0.45));
+  const sun=new THREE.DirectionalLight(0xffffff,1.2); sun.position.set(5,3,5); scene.add(sun);
+  const fill=new THREE.PointLight(0x4488ff,0.4); fill.position.set(-3,-2,-3); scene.add(fill);
+  const sv=[]; for(let i=0;i<200;i++){sv.push((Math.random()-0.5)*12,(Math.random()-0.5)*12,(Math.random()-0.5)*12);}
+  const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.018,transparent:true,opacity:0.55})));
+  let mx=0;
+  document.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-0.5)*2;});
+  function animate(){
+    requestAnimationFrame(animate);
+    globe.rotation.y+=0.004;
+    globe.rotation.x+=(mx*0.15-globe.rotation.x)*0.04;
+    ring1.rotation.z+=0.003; ring2.rotation.y+=0.004; ring2.rotation.x+=0.002;
+    orbitDots.forEach(d=>{
+      d.userData.angle+=d.userData.speed;
+      d.position.x=Math.cos(d.userData.angle)*d.userData.radius;
+      d.position.z=Math.sin(d.userData.angle)*d.userData.radius;
+      d.position.y=Math.sin(d.userData.angle*0.5)*0.35;
+    });
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  // Resize handler
+  window.addEventListener('resize',()=>{
+    const isMobile = window.innerWidth < 900;
+    canvas.style.display = isMobile ? 'none' : 'block';
+  });
+  if(window.innerWidth < 900) canvas.style.display='none';
+})();
+
+// ===== 3D MOUSE TILT ON CARDS =====
+(function(){
+  function addTilt(sel, maxT=12){
+    document.querySelectorAll(sel).forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=e.clientX-r.left, y=e.clientY-r.top;
+        const rx=((y-r.height/2)/r.height*2)*-maxT;
+        const ry=((x-r.width/2)/r.width*2)*maxT;
+        card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(18px) scale(1.025)`;
+        card.style.boxShadow=`${-ry*1.5}px ${rx*1.5}px 40px rgba(27,58,123,0.22), 0 0 0 1px rgba(27,58,123,0.08)`;
+        card.style.transition='box-shadow 0.1s ease';
+      });
+      card.addEventListener('mouseleave',()=>{
+        card.style.transform='';
+        card.style.boxShadow='';
+        card.style.transition='transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease';
+      });
+    });
+  }
+  addTilt('.service-card',12);
+  addTilt('.blog-card',8);
+  addTilt('.case-card',10);
+  addTilt('.stat-card',15);
+  addTilt('.network-stat',12);
+  addTilt('.timeline-content',8);
+  addTilt('.extra-service-item',10);
+  addTilt('.partner-logo',15);
+  addTilt('.about-image',6);
+})();
+
+// ===== 3D PARALLAX =====
+(function(){
+  window.addEventListener('scroll',()=>{
+    const sy=window.scrollY;
+    const hc=document.querySelector('.hero-content');
+    if(hc) hc.style.transform=`translateY(${sy*0.2}px)`;
+    const gc=document.getElementById('hero-globe-canvas');
+    if(gc) gc.style.transform=`translateY(calc(-50% + ${sy*0.12}px))`;
+  });
+})();
+</script>
